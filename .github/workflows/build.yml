@@ -10,10 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unpack ZIP
+      - name: Unpack ZIP and replace OverlayService.kt
         run: |
           ZIP_FILE=$(ls *.zip | head -n 1)
           unzip -q -o "$ZIP_FILE" -d unpacked_project
+          TARGET_FILE=$(find unpacked_project -name "OverlayService.kt" | head -n 1)
+          cp -f OverlayService.kt "$TARGET_FILE"
 
       - name: Fix AIDL method IDs
         run: |
