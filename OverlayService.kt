@@ -834,7 +834,7 @@ class OverlayService : Service() {
         menuButton?.let { runCatching { windowManager.removeView(it) } }
         keyCatcherView?.let { runCatching { windowManager.removeView(it) } }
         runCatching { stopForeground(STOP_FOREGROUND_REMOVE) }
-        userServiceArgs?.let { runCatching { Shizuku.unbindUserService(it, serviceConnection) } }
+        userServiceArgs?.let { runCatching { Shizuku.unbindUserService(it, serviceConnection, true) } }
         super.onDestroy()
     }
 
